@@ -7,7 +7,10 @@
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check",
-    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview"
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "deploy:school": "npm run check && npm run build && rsync -avz --delete dist/ baishilong@61.157.181.36:~/blog/",
+    "serve:school": "ssh baishilong@61.157.181.36 'cd ~/blog && nohup python3 -m http.server 8000 --bind 0.0.0.0 > ~/blog/server.log 2>&1 &'",
+    "stop:school": "ssh baishilong@61.157.181.36 \"pkill -f 'python3 -m http.server 8000' || true\""
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",

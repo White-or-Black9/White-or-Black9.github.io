@@ -1,5 +1,0 @@
-# TODO: Replace https://example.com with the production domain before publishing.
-User-agent: *
-Allow: /
-
-Sitemap: https://example.com/sitemap-index.xml

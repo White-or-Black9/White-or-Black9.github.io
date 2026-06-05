@@ -1,6 +1,8 @@
+const siteUrl = process.env.SITE_URL || 'https://example.com';
+
 export const siteConfig = {
-  // TODO: Replace this with the production domain before publishing.
-  url: 'https://example.com',
+  // Set SITE_URL in deployment, for example: https://your-project.pages.dev
+  url: siteUrl,
   name: 'Odie 的博客',
   author: 'Odie',
   description: '一个记录技术、生活和长期思考的个人博客。',

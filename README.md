@@ -135,11 +135,64 @@ npm run build
 - Node 版本：建议使用当前 LTS 版本
 - 环境变量：`ASTRO_TELEMETRY_DISABLED=1`
 
-如果绑定自己的域名，记得把 `src/site.config.mjs` 里的 `url` 和 `public/robots.txt` 里的 Sitemap 地址改成真实网址。
+如果绑定自己的域名，记得在部署平台设置 `SITE_URL` 环境变量。
+
+## Cloudflare Pages 上线
+
+这个项目适合直接部署到 Cloudflare Pages。
+
+1. 把代码推到 GitHub。
+2. Cloudflare Dashboard 里进入 `Workers & Pages`，创建 Pages 项目。
+3. 连接 GitHub 仓库 `White-or-Black9/blog`。
+4. 构建配置填写：
+
+```text
+Framework preset: Astro
+Build command: npm run build
+Build output directory: dist
+Root directory: /
+```
+
+5. 环境变量填写：
+
+```text
+ASTRO_TELEMETRY_DISABLED=1
+SITE_URL=https://你的项目名.pages.dev
+```
+
+第一次部署完成后，Cloudflare 会给一个 `*.pages.dev` 地址。把这个地址填回 `SITE_URL` 后重新部署一次，canonical、RSS、sitemap 和 robots 就会全部使用正确地址。
+
+## 学校服务器临时部署
+
+如果要继续使用学校服务器临时端口部署，可以先临时设置环境变量：
+
+```bash
+SITE_URL=http://61.157.181.36:8000 npm run build
+```
+
+部署到服务器：
+
+```bash
+npm run deploy:school
+```
+
+在服务器后台启动静态文件服务：
+
+```bash
+npm run serve:school
+```
+
+停止服务器上的临时服务：
+
+```bash
+npm run stop:school
+```
+
+这个方案不需要 sudo，但要求学校服务器允许外部访问 `8000` 端口。服务文件放在服务器的 `~/blog/`，日志在 `~/blog/server.log`。
 
 ## SEO 和订阅
 
 - `src/site.config.mjs` 集中管理站点名称、作者、默认描述、默认分享图和站点域名。
 - `/rss.xml` 会输出文章和想法，`draft: true` 的内容不会进入订阅。
 - `/sitemap-index.xml` 由 Astro sitemap 集成在构建时生成。
-- 正式域名未确定前，`https://example.com` 只是占位值。
+- `SITE_URL` 控制 canonical、RSS、sitemap 和 robots 的域名。
