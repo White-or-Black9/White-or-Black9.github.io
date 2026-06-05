@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('posts'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', {
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+}).format(date);
+---
+
+<BaseLayout title="文章 | Odie 的博客" description="完整文章列表。" canonicalPath="/posts/">
+  <main class="archive-page">
+    <header class="archive-page-header">
+      <a class="article-back" href="/#posts">返回首页</a>
+      <p class="eyebrow">Writing Archive</p>
+      <h1>文章</h1>
+      <p>所有文章都会放在这里，按发布时间从新到旧排列。</p>
+    </header>
+
+    <section class="post-list" aria-label="文章列表">
+      {posts.map((post) => (
+        <article class="post-card">
+          <time class="post-date" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+          <div>
+            <h3><a href={`/posts/${post.slug}/`}>{post.data.title}</a></h3>
+            <p>{post.data.summary}</p>
+          </div>
+          {post.data.tags[0] && <span class="post-tag">{post.data.tags[0]}</span>}
+        </article>
+      ))}
+    </section>
+  </main>
+</BaseLayout>

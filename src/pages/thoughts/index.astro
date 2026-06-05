@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const thoughts = (await getCollection('thoughts'))
+  .filter((thought) => !thought.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', {
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+}).format(date);
+---
+
+<BaseLayout title="一些想法 | Odie 的博客" description="完整想法列表。" canonicalPath="/thoughts/">
+  <main class="archive-page">
+    <header class="archive-page-header">
+      <a class="article-back" href="/#notes">返回首页</a>
+      <p class="eyebrow">Thoughts</p>
+      <h1>一些想法</h1>
+      <p>还没有发展成文章的短想法、判断、片段和问题都会放在这里。</p>
+    </header>
+
+    <section class="post-list" aria-label="想法列表">
+      {thoughts.map((thought) => (
+        <article class="post-card">
+          <time class="post-date" datetime={thought.data.date.toISOString()}>{formatDate(thought.data.date)}</time>
+          <div>
+            <h3><a href={`/thoughts/${thought.slug}/`}>{thought.data.title}</a></h3>
+            <p>{thought.data.summary}</p>
+          </div>
+          {thought.data.tags[0] && <span class="post-tag">{thought.data.tags[0]}</span>}
+        </article>
+      ))}
+    </section>
+  </main>
+</BaseLayout>

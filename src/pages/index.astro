@@ -1,0 +1,150 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { photos } from '../data/photos';
+
+const posts = (await getCollection('posts'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const thoughts = (await getCollection('thoughts'))
+  .filter((thought) => !thought.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const latestPosts = posts.slice(0, 4);
+const latestThoughts = thoughts.slice(0, 4);
+const heroPhotos = photos.slice(0, 3);
+const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', {
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+}).format(date);
+---
+
+<BaseLayout canonicalPath="/">
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Private Archive</p>
+        <h1>MY SPACE</h1>
+        <p class="intro">
+          这里会放自己的想法、照片、视频和一些生活观察。
+        </p>
+        <p class="current-status">
+          最近：a little nervers。
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#posts">Writing</a>
+          <a class="button secondary" href="#media">Media</a>
+        </div>
+        <div class="hero-links" aria-label="博客栏目入口">
+          <a href="#posts">
+            <span>Writing</span>
+            <strong>🦐瞎写✍️</strong>
+          </a>
+          <a href="#media">
+            <span>Media</span>
+            <strong>🦐瞎拍📷</strong>
+          </a>
+          <a href="#notes">
+            <span>Thoughts</span>
+            <strong>🦐瞎想🤔</strong>
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero-photo">
+        <div class="hero-photo-frame" aria-label="首页照片轮播">
+          {heroPhotos.map((photo) => (
+            <img src={photo.src} alt={photo.title}>
+          ))}
+        </div>
+      </figure>
+    </section>
+
+    <section class="section" id="posts">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Writing Archive</p>
+          <h2>文章</h2>
+        </div>
+        <a class="section-link" href="/posts/">查看全部 {posts.length} 篇</a>
+      </div>
+
+      <div class="post-list">
+        {latestPosts.map((post) => (
+          <article class="post-card">
+            <time class="post-date" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+            <div>
+              <h3><a href={`/posts/${post.slug}/`}>{post.data.title}</a></h3>
+              <p>{post.data.summary}</p>
+            </div>
+            {post.data.tags[0] && <span class="post-tag">{post.data.tags[0]}</span>}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" id="media">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Media Log</p>
+          <h2>影像</h2>
+        </div>
+      </div>
+
+      <div class="media-grid">
+        <a class="media-card large" href="/media/photos/">
+          <span>Photos</span>
+          <h3>照片</h3>
+          <p>目前收录 {photos.length} 张照片。把日常照片按年份、地点或主题慢慢整理。</p>
+        </a>
+        <article class="media-card">
+          <span>Videos</span>
+          <h3>视频片段</h3>
+          <p>短视频可放本地目录，大文件后续接对象存储或视频平台。</p>
+        </article>
+        <article class="media-card quiet">
+          <span>Moments</span>
+          <h3>生活切片</h3>
+          <p>照片、视频和文字放在同一篇记录里，会更接近真实记忆。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section split" id="notes">
+      <div>
+        <p class="eyebrow">Thoughts</p>
+        <h2>一些想法</h2>
+        <p class="section-copy">
+          适合记录还没有发展成文章的想法：一句判断、一个链接、一段调试过程，或者一个值得继续追问的问题。
+        </p>
+        <a class="section-link inline" href="/thoughts/">查看全部 {thoughts.length} 条</a>
+      </div>
+      <div class="note-grid">
+        {latestThoughts.map((thought) => (
+          <article class="note">
+            <time datetime={thought.data.date.toISOString()}>{formatDate(thought.data.date)}</time>
+            <h3><a href={`/thoughts/${thought.slug}/`}>{thought.data.title}</a></h3>
+            <p>{thought.data.summary}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="avatar" aria-hidden="true">O</div>
+      <div>
+        <p class="eyebrow">About</p>
+        <h2>关于这个博客</h2>
+        <p>
+          这是一个私人写作和生活记录空间。你可以把这里改成自己的名字、职业、兴趣和联系方式。
+        </p>
+        <div class="contact-links">
+          <a href="mailto:hello@example.com">Email</a>
+          <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://x.com/" target="_blank" rel="noreferrer">X</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

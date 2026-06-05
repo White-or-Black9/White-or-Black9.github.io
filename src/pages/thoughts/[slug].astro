@@ -1,0 +1,47 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const thoughts = await getCollection('thoughts', ({ data }) => !data.draft);
+
+  return thoughts.map((thought) => ({
+    params: { slug: thought.slug },
+    props: { thought },
+  }));
+}
+
+const { thought } = Astro.props;
+const { Content } = await render(thought);
+const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+}).format(date);
+---
+
+<BaseLayout
+  title={`${thought.data.title} | 一些想法`}
+  description={thought.data.summary}
+  canonicalPath={`/thoughts/${thought.slug}/`}
+  type="article"
+>
+  <main class="article thought-page">
+    <article>
+      <header class="article-header">
+        <a class="article-back" href="/#notes">返回想法</a>
+        <p class="article-meta">{formatDate(thought.data.date)}</p>
+        <h1 class="article-title">{thought.data.title}</h1>
+        {thought.data.tags.length > 0 && (
+          <div class="article-tags">
+            {thought.data.tags.map((tag) => <span class="post-tag">{tag}</span>)}
+          </div>
+        )}
+      </header>
+
+      <div class="article-content">
+        <Content />
+      </div>
+    </article>
+  </main>
+</BaseLayout>

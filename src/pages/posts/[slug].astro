@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+}).format(date);
+---
+
+<BaseLayout
+  title={`${post.data.title} | Odie 的博客`}
+  description={post.data.summary}
+  canonicalPath={`/posts/${post.slug}/`}
+  image={post.data.cover}
+  type="article"
+>
+  <main class="article">
+    <article>
+      <header class="article-header">
+        <a class="article-back" href="/#posts">返回文章</a>
+        <p class="article-meta">{formatDate(post.data.date)}</p>
+        <h1 class="article-title">{post.data.title}</h1>
+        {post.data.tags.length > 0 && (
+          <div class="article-tags">
+            {post.data.tags.map((tag) => <span class="post-tag">{tag}</span>)}
+          </div>
+        )}
+      </header>
+
+      <div class="article-content">
+        <Content />
+      </div>
+    </article>
+  </main>
+</BaseLayout>

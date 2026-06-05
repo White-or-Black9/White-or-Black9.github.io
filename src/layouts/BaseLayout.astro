@@ -1,0 +1,112 @@
+---
+import '../styles/global.css';
+import { createSiteUrl, siteConfig } from '../site.config.mjs';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  image?: string;
+  type?: 'website' | 'article';
+}
+
+const {
+  title = siteConfig.name,
+  description = siteConfig.description,
+  canonicalPath = Astro.url.pathname,
+  image = siteConfig.defaultImage,
+  type = 'website',
+} = Astro.props;
+
+const canonicalUrl = createSiteUrl(canonicalPath);
+const imageUrl = createSiteUrl(image);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{title}</title>
+    <meta name="description" content={description}>
+    <meta name="author" content={siteConfig.author}>
+    <link rel="canonical" href={canonicalUrl}>
+    <link rel="alternate" type="application/rss+xml" title={`${siteConfig.name} RSS`} href={createSiteUrl('/rss.xml')}>
+    <link rel="icon" type="image/svg+xml" href="/images/hero/cover.svg">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <meta property="og:site_name" content={siteConfig.name}>
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:type" content={type}>
+    <meta property="og:url" content={canonicalUrl}>
+    <meta property="og:image" content={imageUrl}>
+    <meta property="og:locale" content={siteConfig.locale}>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={title}>
+    <meta name="twitter:description" content={description}>
+    <meta name="twitter:image" content={imageUrl}>
+
+    <script is:inline>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var currentTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', currentTheme);
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span>Odie</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/#posts">文章</a>
+        <a href="/#media">影像</a>
+        <a href="/#notes">想法</a>
+        <a href="/#about">关于</a>
+      </nav>
+
+      <label class="theme-switch" aria-label="切换深色模式">
+        <input type="checkbox" id="theme-toggle">
+        <span class="slider" aria-hidden="true"></span>
+      </label>
+    </header>
+
+    <slot />
+
+    <footer class="site-footer">
+      <p>© 2026 Odie. Built for writing.</p>
+    </footer>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const themeToggle = document.getElementById('theme-toggle') as HTMLInputElement | null;
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const currentTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+
+        document.documentElement.setAttribute('data-theme', currentTheme);
+
+        if (!themeToggle) {
+          return;
+        }
+
+        themeToggle.checked = currentTheme === 'dark';
+        themeToggle.addEventListener('change', function () {
+          const newTheme = this.checked ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', newTheme);
+          localStorage.setItem('theme', newTheme);
+        });
+      });
+    </script>
+  </body>
+</html>

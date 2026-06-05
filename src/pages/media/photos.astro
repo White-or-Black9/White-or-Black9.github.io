@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { photoGroups, photos } from '../../data/photos';
+
+const photoSections = photoGroups.map((group) => ({
+  group,
+  photos: photos
+    .filter((photo) => photo.group === group)
+    .sort((a, b) => b.date.localeCompare(a.date)),
+}));
+---
+
+<BaseLayout title="照片 | Odie 的博客" description="照片归档和日常影像记录。" canonicalPath="/media/photos/">
+  <main class="media-page">
+    <header class="media-page-header">
+      <a class="article-back" href="/#media">返回影像</a>
+      <p class="eyebrow">Photo Archive</p>
+      <h1>照片</h1>
+      <p>
+        把一些日常画面放在这里。照片可以按年份、地点或主题慢慢整理，不急着一次完成。
+      </p>
+    </header>
+
+    <div class="photo-sections">
+      {photoSections.map((section) => (
+        <section class="photo-section" aria-labelledby={`photo-${section.group}`}>
+          <div class="photo-section-heading">
+            <h2 id={`photo-${section.group}`}>{section.group}</h2>
+            <span>{section.photos.length} 张</span>
+          </div>
+
+          {section.photos.length > 0 ? (
+            <div class="photo-wall">
+              {section.photos.map((photo) => (
+                <a class="photo-item" href={photo.src} target="_blank" rel="noreferrer">
+                  <img src={photo.src} alt={photo.title}>
+                  <span>
+                    <strong>{photo.title}</strong>
+                    <small>{photo.date.slice(0, 4)}</small>
+                  </span>
+                </a>
+              ))}
+            </div>
+          ) : (
+            <p class="empty-state">这里还没有照片。</p>
+          )}
+        </section>
+      ))}
+    </div>
+  </main>
+</BaseLayout>
