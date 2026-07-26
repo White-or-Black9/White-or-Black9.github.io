@@ -1,7 +1,7 @@
-const siteUrl = process.env.SITE_URL || 'https://example.com';
+const siteUrl = process.env.SITE_URL || 'https://blog.202522080419.workers.dev';
 
 export const siteConfig = {
-  // Set SITE_URL in deployment, for example: https://your-project.pages.dev
+  // Set SITE_URL in deployment when using a custom domain.
   url: siteUrl,
   name: 'Odie 的博客',
   author: 'Odie',
