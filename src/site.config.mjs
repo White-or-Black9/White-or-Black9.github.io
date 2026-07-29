@@ -1,4 +1,4 @@
-const siteUrl = process.env.SITE_URL || 'https://blog.202522080419.workers.dev';
+const siteUrl = process.env.SITE_URL || 'https://white-or-black9.github.io';
 
 export const siteConfig = {
   // Set SITE_URL in deployment when using a custom domain.

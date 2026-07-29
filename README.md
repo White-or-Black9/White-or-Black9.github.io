@@ -126,25 +126,32 @@ draft: false
 npm run build
 ```
 
-构建结果会输出到 `dist/`，Cloudflare Pages 的输出目录也填 `dist`。
+构建结果会输出到 `dist/`，GitHub Pages、Cloudflare Pages 等静态托管平台都发布这个目录。
 
-## Cloudflare Pages 部署
+## GitHub Pages 部署
 
-- 构建命令：`npm run build`
-- 输出目录：`dist`
-- Node 版本：建议使用当前 LTS 版本
-- 环境变量：`ASTRO_TELEMETRY_DISABLED=1`
+本站的主要线上地址是：
 
-如果绑定自己的域名，记得在部署平台设置 `SITE_URL` 环境变量。
+```text
+https://white-or-black9.github.io/
+```
 
-## Cloudflare Pages 上线
+仓库中的 `.github/workflows/deploy-pages.yml` 会在代码推送到 `main` 后自动：
 
-这个项目适合直接部署到 Cloudflare Pages。
+1. 安装锁定版本的依赖。
+2. 运行 Astro 类型与内容检查。
+3. 构建静态网站到 `dist/`。
+4. 将构建结果发布到 GitHub Pages。
 
-1. 把代码推到 GitHub。
-2. Cloudflare Dashboard 里进入 `Workers & Pages`，创建 Pages 项目。
-3. 连接 GitHub 仓库 `White-or-Black9/blog`。
-4. 构建配置填写：
+也可以在 GitHub 仓库的 `Actions` 页面手动运行 `Deploy to GitHub Pages` 工作流。
+
+首次启用时，在仓库的 `Settings → Pages` 中确认 `Build and deployment` 的来源是 `GitHub Actions`。
+
+如果以后绑定自定义域名，需要同时更新仓库的 Pages 域名设置，以及工作流中的 `SITE_URL`。
+
+## Cloudflare Pages 备用部署
+
+Cloudflare Pages 可以继续作为备用部署。连接 GitHub 仓库后使用：
 
 ```text
 Framework preset: Astro
@@ -153,27 +160,21 @@ Build output directory: dist
 Root directory: /
 ```
 
-5. 环境变量填写：
+环境变量填写：
 
 ```text
 ASTRO_TELEMETRY_DISABLED=1
 SITE_URL=https://你的项目名.pages.dev
 ```
 
-第一次部署完成后，Cloudflare 会给一个 `*.pages.dev` 地址。把这个地址填回 `SITE_URL` 后重新部署一次，canonical、RSS、sitemap 和 robots 就会全部使用正确地址。
+`SITE_URL` 必须显式设置为 Cloudflare 实际域名，否则 canonical、RSS、sitemap 和 robots 会默认指向 GitHub Pages。
 
 ## 学校服务器临时部署
 
-如果要继续使用学校服务器临时端口部署，可以先临时设置环境变量：
+如果要继续使用学校服务器临时端口部署，必须在部署命令前显式设置环境变量：
 
 ```bash
-SITE_URL=http://61.157.181.36:8000 npm run build
-```
-
-部署到服务器：
-
-```bash
-npm run deploy:school
+SITE_URL=http://61.157.181.36:8000 npm run deploy:school
 ```
 
 在服务器后台启动静态文件服务：
@@ -195,4 +196,4 @@ npm run stop:school
 - `src/site.config.mjs` 集中管理站点名称、作者、默认描述、默认分享图和站点域名。
 - `/rss.xml` 会输出文章和想法，`draft: true` 的内容不会进入订阅。
 - `/sitemap-index.xml` 由 Astro sitemap 集成在构建时生成。
-- `SITE_URL` 控制 canonical、RSS、sitemap 和 robots 的域名。
+- `SITE_URL` 控制 canonical、RSS、sitemap 和 robots 的域名；未设置时默认使用 GitHub Pages 主站地址。
