@@ -1,0 +1,69 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: src/content/posts
+    subfolders: false
+    operations:
+      rename: false
+    view:
+      primary: title
+      fields: [title, date, draft]
+    fields:
+      - &title { name: title, label: 标题, type: string, required: true }
+      - &date
+        name: date
+        label: 日期
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
+      - &summary { name: summary, label: 摘要, type: text, required: true }
+      - &tags { name: tags, label: 标签, type: string, list: true }
+      - &draft { name: draft, label: 草稿（网站隐藏）, type: boolean, default: true }
+      - { name: cover, label: 分享封面, type: image }
+      - &body { name: body, label: 正文, type: rich-text }
+
+  - name: thoughts
+    label: 一些想法
+    type: collection
+    path: src/content/thoughts
+    subfolders: false
+    operations:
+      rename: false
+    view:
+      primary: title
+      fields: [title, date, draft]
+    fields: [*title, *date, *summary, *tags, *draft, *body]
+
+  - name: photos
+    label: 照片墙
+    type: file
+    path: src/data/photos.json
+    operations: false
+    list: true
+    fields:
+      - { name: src, label: 照片, type: image, required: true }
+      - *title
+      - *date
+      - name: group
+        label: 分组
+        type: select
+        required: true
+        options: { values: [日常, 校园, 旅行, 朋友, 随拍] }
+
+  - name: homepage
+    label: 首页简介
+    type: file
+    path: src/data/homepage.json
+    operations: false
+    fields:
+      - *title
+      - { name: intro, label: 首页介绍, type: text, required: true }
+      - { name: status, label: 近况, type: string, required: true }
+      - { name: aboutTitle, label: 关于栏标题, type: string, required: true }
+      - { name: about, label: 关于栏介绍, type: text, required: true }
+      - { name: githubUrl, label: GitHub 个人主页, type: string, required: true, pattern: '^https://github\.com/[A-Za-z0-9-]+/?$' }
