@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { photos } from '../data/photos';
+import homepage from '../data/homepage.json';
 
 const posts = (await getCollection('posts'))
   .filter((post) => !post.data.draft)
@@ -25,12 +26,12 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', {
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">Private Archive</p>
-        <h1>MY SPACE</h1>
+        <h1>{homepage.title}</h1>
         <p class="intro">
-          这里会放自己的想法、照片、视频和一些生活观察。
+          {homepage.intro}
         </p>
         <p class="current-status">
-          最近：a little nervers。
+          {homepage.status}
         </p>
         <div class="hero-actions">
           <a class="button primary" href="#posts">Writing</a>
@@ -135,12 +136,12 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', {
       <div class="avatar" aria-hidden="true">O</div>
       <div>
         <p class="eyebrow">About</p>
-        <h2>关于这个博客</h2>
+        <h2>{homepage.aboutTitle}</h2>
         <p>
-          这是 Odie 的私人写作和生活记录空间，用来保存文章、想法与日常影像。
+          {homepage.about}
         </p>
         <div class="contact-links">
-          <a href="https://github.com/White-or-Black9" target="_blank" rel="noreferrer">GitHub</a>
+          <a href={homepage.githubUrl} target="_blank" rel="noreferrer">GitHub</a>
         </div>
       </div>
     </section>

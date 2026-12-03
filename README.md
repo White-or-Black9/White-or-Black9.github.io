@@ -19,6 +19,10 @@ npm install --registry=https://registry.npmmirror.com
 
 ## 写文章
 
+可以使用 [Pages CMS](https://app.pagescms.org/) 在浏览器中管理文章、想法、照片墙和首页简介。首次使用时，用 GitHub 登录，在安装应用时只选择 `White-or-Black9/White-or-Black9.github.io`，然后打开该仓库的 `main` 分支。后台配置保存在 `.pages.yml`。
+
+点击保存会提交到当前分支。保存到 `main` 会触发 GitHub Pages 发布。新建文章和想法默认勾选草稿，取消勾选再保存即可显示在博客上。草稿一旦保存，文件也会进入公开仓库，请只在本地或未保存的编辑器中保留私密内容。
+
 文章放在：
 
 ```text
@@ -76,17 +80,17 @@ public/videos/2026/
 照片墙页面读取：
 
 ```text
-src/data/photos.ts
+src/data/photos.json
 ```
 
-新增照片时，先把图片放到 `public/images/` 下，再在 `photos` 数组里加一项：
+在 Pages CMS 的「照片墙」中添加一项并上传或选择图片。手动编辑时，先把图片放到 `public/images/` 下，再在 JSON 数组里加一项。首页展示数组的前 3 张：
 
-```ts
+```json
 {
-  src: '/images/hero/p.jpg',
-  title: '日常照片',
-  date: '2026-05-07',
-  group: 'Hero',
+  "src": "/images/hero/p.jpg",
+  "title": "日常照片",
+  "date": "2026-05-07",
+  "group": "随拍"
 }
 ```
 
