@@ -494,6 +494,23 @@ h3 {
   background: var(--surface);
 }
 
+.media-photo-preview {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: clamp(4px, 1vw, 10px);
+  margin-bottom: 18px;
+}
+
+.media-photo-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
 .media-card span {
   color: var(--accent);
   font-size: 13px;

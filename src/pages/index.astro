@@ -95,6 +95,13 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', {
 
       <div class="media-grid">
         <a class="media-card large" href="/media/photos/">
+          {heroPhotos.length > 0 && (
+            <div class="media-photo-preview">
+              {heroPhotos.map((photo) => (
+                <img src={photo.src} alt={photo.title} loading="lazy" decoding="async">
+              ))}
+            </div>
+          )}
           <span>Photos</span>
           <h3>照片</h3>
           <p>目前收录 {photos.length} 张照片。把日常照片按年份、地点或主题慢慢整理。</p>
