@@ -54,7 +54,7 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', {
       </div>
 
       <figure class="hero-photo">
-        <div class="hero-photo-frame" aria-label="首页照片轮播">
+        <div class="hero-photo-frame photo-slideshow" aria-label="首页照片轮播">
           {heroPhotos.map((photo) => (
             <img src={photo.src} alt={photo.title}>
           ))}
@@ -96,7 +96,7 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', {
       <div class="media-grid">
         <a class="media-card large" href="/media/photos/">
           {heroPhotos.length > 0 && (
-            <div class="media-photo-preview">
+            <div class="media-photo-preview photo-slideshow">
               {heroPhotos.map((photo) => (
                 <img src={photo.src} alt={photo.title} loading="lazy" decoding="async">
               ))}
